@@ -1,0 +1,56 @@
+-- SHDMD Official Mobile/PC Script
+-- Web: Shadow.com
+
+local Player = game.Players.LocalPlayer
+local CoreGui = game:GetService("CoreGui")
+
+-- 1. GİRİŞ EKRANI (SHDMD INTRO)
+local IntroGui = Instance.new("ScreenGui")
+IntroGui.Name = "SHDMD_Intro"
+IntroGui.Parent = CoreGui
+
+local Background = Instance.new("Frame")
+Background.Size = UDim2.new(1, 0, 1, 0)
+Background.BackgroundColor3 = Color3.fromRGB(0, 0, 0) -- Tam siyah
+Background.Parent = IntroGui
+
+local Logo = Instance.new("TextLabel")
+Logo.Size = UDim2.new(1, 0, 0.2, 0)
+Logo.Position = UDim2.new(0, 0, 0.4, 0)
+Logo.BackgroundTransparency = 1
+Logo.Text = "SHDMD" -- Senin markan
+Logo.TextColor3 = Color3.fromRGB(170, 0, 255) -- Neon Mor
+Logo.TextSize = 80
+Logo.Font = Enum.Font.GothamBold
+Logo.Parent = Background
+
+local SiteLink = Instance.new("TextLabel")
+SiteLink.Size = UDim2.new(1, 0, 0.1, 0)
+SiteLink.Position = UDim2.new(0, 0, 0.55, 0)
+SiteLink.BackgroundTransparency = 1
+SiteLink.Text = "www.shadow.com"
+SiteLink.TextColor3 = Color3.fromRGB(200, 200, 200)
+SiteLink.TextSize = 25
+SiteLink.Font = Enum.Font.Code
+SiteLink.Parent = Background
+
+-- 2. 10 SANİYE SAYACI VE HİLE AKTİVASYONU
+task.wait(10) -- Tam 10 saniye bekler
+
+IntroGui:Destroy() -- Giriş ekranını kaldırır
+
+-- 3. HİLE FONKSİYONLARI (Kilitleri Açma ve Güçler)
+print("SHDMD: Access Granted. Unlocking all features...")
+
+-- Örnek: Karakter özelliklerini geliştirme
+if Player.Character and Player.Character:FindFirstChild("Humanoid") then
+    Player.Character.Humanoid.WalkSpeed = 50 -- Hız hilesi
+    Player.Character.Humanoid.JumpPower = 100 -- Zıplama hilesi
+end
+
+-- Bildirim Gönder
+game.StarterGui:SetCore("SendNotification", {
+    Title = "SHDMD ACTIVE",
+    Text = "All features unlocked via Shadow.com",
+    Duration = 5
+})
